@@ -1,0 +1,546 @@
+{
+  "table_seam": {
+    "hex": "#582B0A",
+    "rgb": [
+      88,
+      43,
+      10
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      100,
+      1450,
+      980,
+      1900
+    ],
+    "note": "dark horizontal plank seam/knot outline"
+  },
+  "table_wood_dark": {
+    "hex": "#AA6C33",
+    "rgb": [
+      170,
+      108,
+      51
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      60,
+      1450,
+      1020,
+      1850
+    ],
+    "note": "mid-dark plank tone"
+  },
+  "table_wood_light": {
+    "hex": "#D5985B",
+    "rgb": [
+      213,
+      152,
+      91
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      60,
+      1450,
+      1020,
+      1850
+    ],
+    "note": "lit warm honey plank tone"
+  },
+  "wall_beige": {
+    "hex": "#A6A08D",
+    "rgb": [
+      166,
+      160,
+      141
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      40,
+      500,
+      140,
+      720
+    ],
+    "note": "warm cream wallpaper base"
+  },
+  "window_sky": {
+    "hex": "#DECEB8",
+    "rgb": [
+      222,
+      206,
+      184
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      200,
+      310,
+      880,
+      360
+    ],
+    "note": "bright sunlit window sill/haze daylight"
+  },
+  "foliage_green": {
+    "hex": "#497A30",
+    "rgb": [
+      73,
+      122,
+      48
+    ],
+    "source": "frame_003.png",
+    "roi": [
+      520,
+      120,
+      820,
+      320
+    ],
+    "note": "mid-green garden bush foliage"
+  },
+  "fence_white": {
+    "hex": "#C3BEA8",
+    "rgb": [
+      195,
+      190,
+      168
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      210,
+      50,
+      320,
+      140
+    ],
+    "note": "white picket fence shaded cream-white"
+  },
+  "box_frame_blue": {
+    "hex": "#5483A3",
+    "rgb": [
+      84,
+      131,
+      163
+    ],
+    "source": "frame_020/029/034",
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "note": "lit blue frame"
+  },
+  "box_frame_blue_shadow": {
+    "hex": "#2F5978",
+    "rgb": [
+      47,
+      89,
+      120
+    ],
+    "source": "frame_020/029/034",
+    "roi": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "note": "darkest blue frame shadow"
+  },
+  "acrylic_highlight": {
+    "hex": "#F4E4CD",
+    "rgb": [
+      244,
+      228,
+      205
+    ],
+    "source": "frame_034.png",
+    "roi": [
+      175,
+      1180,
+      260,
+      1260
+    ],
+    "note": "translucent glossy highlight strip"
+  },
+  "soil_dark": {
+    "hex": "#250F05",
+    "rgb": [
+      37,
+      15,
+      5
+    ],
+    "source": "frame_044.png",
+    "roi": [
+      100,
+      500,
+      900,
+      950
+    ],
+    "note": "deep soil/crevice brown"
+  },
+  "soil_base": {
+    "hex": "#6D4C35",
+    "rgb": [
+      109,
+      76,
+      53
+    ],
+    "source": "frame_044.png",
+    "roi": [
+      100,
+      500,
+      900,
+      950
+    ],
+    "note": "main soil surface brown"
+  },
+  "soil_speck": {
+    "hex": "#BCA08D",
+    "rgb": [
+      188,
+      160,
+      141
+    ],
+    "source": "frame_044.png",
+    "roi": [
+      100,
+      500,
+      900,
+      950
+    ],
+    "note": "tan mineral/perlite flecks in soil"
+  },
+  "leaf_rust": {
+    "hex": "#B2421D",
+    "rgb": [
+      178,
+      66,
+      29
+    ],
+    "source": "frame_072.png",
+    "roi": [
+      160,
+      680,
+      350,
+      810
+    ],
+    "note": "reddish-rust autumn leaf"
+  },
+  "leaf_orange": {
+    "hex": "#C35532",
+    "rgb": [
+      195,
+      85,
+      50
+    ],
+    "source": "frame_072.png",
+    "roi": [
+      420,
+      830,
+      600,
+      960
+    ],
+    "note": "bright burnt-orange dry leaf"
+  },
+  "leaf_ochre": {
+    "hex": "#CC8439",
+    "rgb": [
+      204,
+      132,
+      57
+    ],
+    "source": "frame_072.png",
+    "roi": [
+      20,
+      300,
+      210,
+      430
+    ],
+    "note": "golden ochre yellow-brown leaf"
+  },
+  "leaf_tan": {
+    "hex": "#F8C084",
+    "rgb": [
+      248,
+      192,
+      132
+    ],
+    "source": "frame_070/072",
+    "roi": [
+      860,
+      1020,
+      1050,
+      1170
+    ],
+    "note": "pale dry tan leaf blade"
+  },
+  "moss_dark": {
+    "hex": "#516B2A",
+    "rgb": [
+      81,
+      107,
+      42
+    ],
+    "source": "frame_064/070",
+    "roi": [
+      680,
+      760,
+      920,
+      920
+    ],
+    "note": "shaded moss green"
+  },
+  "moss_green": {
+    "hex": "#73973F",
+    "rgb": [
+      115,
+      151,
+      63
+    ],
+    "source": "frame_064/070",
+    "roi": [
+      30,
+      560,
+      980,
+      720
+    ],
+    "note": "bright moss tuft green"
+  },
+  "log_bark_dark": {
+    "hex": "#371402",
+    "rgb": [
+      55,
+      20,
+      2
+    ],
+    "source": "frame_070.png",
+    "roi": [
+      220,
+      900,
+      560,
+      990
+    ],
+    "note": "deep furrowed rotting bark shadow"
+  },
+  "log_bark": {
+    "hex": "#623214",
+    "rgb": [
+      98,
+      50,
+      20
+    ],
+    "source": "frame_070.png",
+    "roi": [
+      220,
+      900,
+      560,
+      990
+    ],
+    "note": "warm brown rotting wood bark (moss excluded)"
+  },
+  "isopod_grey": {
+    "hex": "#615F60",
+    "rgb": [
+      97,
+      95,
+      96
+    ],
+    "source": "frame_044.png",
+    "roi": [
+      360,
+      960,
+      540,
+      1080
+    ],
+    "note": "standard slate-grey tergite carapace"
+  },
+  "isopod_light": {
+    "hex": "#CBBFAF",
+    "rgb": [
+      203,
+      191,
+      175
+    ],
+    "source": "frame_016.png",
+    "roi": [
+      440,
+      780,
+      600,
+      960
+    ],
+    "note": "pale grey ventral/baby/highlight shell"
+  },
+  "isopod_moulted": {
+    "hex": "#C7B8A9",
+    "rgb": [
+      199,
+      184,
+      169
+    ],
+    "source": "frame_044.png",
+    "roi": [
+      520,
+      960,
+      730,
+      1080
+    ],
+    "note": "chalky white-cream molting rear half"
+  },
+  "ink_outline": {
+    "hex": "#140703",
+    "rgb": [
+      20,
+      7,
+      3
+    ],
+    "source": "frame_016.png",
+    "roi": [
+      200,
+      420,
+      880,
+      480
+    ],
+    "note": "uniform dark charcoal NPR ink outline (mean of dark px)"
+  },
+  "caption_fill": {
+    "hex": "#FFFBFA",
+    "rgb": [
+      255,
+      251,
+      250
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      410,
+      1390,
+      670,
+      1490
+    ],
+    "note": "pure white caption fill"
+  },
+  "caption_stroke": {
+    "hex": "#100909",
+    "rgb": [
+      16,
+      9,
+      9
+    ],
+    "source": "frame_016.png",
+    "roi": [
+      350,
+      1365,
+      730,
+      1465
+    ],
+    "note": "thick dark espresso-black caption outline"
+  },
+  "caption_active_highlight": {
+    "hex": "#FBDA70",
+    "rgb": [
+      251,
+      218,
+      112
+    ],
+    "source": "frame_003.png",
+    "roi": [
+      460,
+      1370,
+      760,
+      1475
+    ],
+    "note": "bonus: active spoken word pale yellow highlight"
+  },
+  "pill_bg": {
+    "hex": "#FEF2CF",
+    "rgb": [
+      254,
+      242,
+      207
+    ],
+    "source": "frame_029.png",
+    "roi": [
+      345,
+      240,
+      735,
+      320
+    ],
+    "note": "warm cream pill background"
+  },
+  "pill_border": {
+    "hex": "#080100",
+    "rgb": [
+      8,
+      1,
+      0
+    ],
+    "source": "frame_029.png",
+    "roi": [
+      340,
+      232,
+      740,
+      250
+    ],
+    "note": "crisp dark charcoal pill border"
+  },
+  "pill_text": {
+    "hex": "#0E3334",
+    "rgb": [
+      14,
+      51,
+      52
+    ],
+    "source": "frame_029.png",
+    "roi": [
+      380,
+      252,
+      700,
+      310
+    ],
+    "note": "dark slate-teal pill text"
+  },
+  "carrot_orange": {
+    "hex": "#F9983C",
+    "rgb": [
+      249,
+      152,
+      60
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      300,
+      990,
+      860,
+      1280
+    ],
+    "note": "carrot slice top/side orange"
+  },
+  "spray_blue": {
+    "hex": "#719FA9",
+    "rgb": [
+      113,
+      159,
+      169
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      150,
+      620,
+      320,
+      730
+    ],
+    "note": "sky-blue spray bottle body"
+  },
+  "spray_white": {
+    "hex": "#E3D7CB",
+    "rgb": [
+      227,
+      215,
+      203
+    ],
+    "source": "frame_020.png",
+    "roi": [
+      150,
+      740,
+      320,
+      825
+    ],
+    "note": "cream-white spray bottle label band"
+  }
+}

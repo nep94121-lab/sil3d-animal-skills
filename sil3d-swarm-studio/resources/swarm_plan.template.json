@@ -1,0 +1,50 @@
+{
+  "goal": {
+    "title": "Sil 3D Swarm Zero-Defect Video",
+    "line": "10 specialists build and verify a physics-clean NPR video."
+  },
+  "tasks": {
+    "bio-researcher": "Research verified species biology and care bounds",
+    "bio-fact-checker": "Independently audit facts and welfare red flags",
+    "script-director": "Write 5-act script, cameras, and motion plan",
+    "texture-artist": "Create 100% NPR textures and swatch sheet",
+    "asset-modeler": "Build UV-clean assets with bound toon textures",
+    "physics-animator": "Snap, settle, clamp, and animate with physics",
+    "lighting-camera-td": "Set Standard lighting, smooth cameras, render",
+    "audio-sub-engineer": "Build VO, SFX, BGM, SRT/ASS, and encode MP4",
+    "geometry-physics-auditor": "Run BVHTree collision, texture, and camera audit",
+    "visual-final-qa": "Verify MP4 specs, motion strips, and visual DNA"
+  },
+  "threads": [
+    {
+      "id": "t-science",
+      "title": "Biology research & fact-check gate",
+      "goal": "Zero harmful or inaccurate animal care claims.",
+      "tasks": ["bio-researcher", "bio-fact-checker"]
+    },
+    {
+      "id": "t-preprod",
+      "title": "Script & 2D texture library",
+      "goal": "Locked storyboard, motion plan, and full textures.",
+      "tasks": ["script-director", "texture-artist"]
+    },
+    {
+      "id": "t-3d",
+      "title": "3D modeling, physics & lighting",
+      "goal": "Zero clipping, grounded props, smooth cameras.",
+      "tasks": ["asset-modeler", "physics-animator", "lighting-camera-td"]
+    },
+    {
+      "id": "t-post",
+      "title": "Audio, subtitles & encoding",
+      "goal": "Synced VO, ding chimes, SRT/ASS, final MP4.",
+      "tasks": ["audio-sub-engineer"]
+    },
+    {
+      "id": "t-qa",
+      "title": "2-layer zero-defect QA loop",
+      "goal": "0 P0 and 0 P1 defects before sign-off.",
+      "tasks": ["geometry-physics-auditor", "visual-final-qa"]
+    }
+  ]
+}

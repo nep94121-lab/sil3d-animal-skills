@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sil3D Universal Storyboard",
+  "description": "Machine-readable single source of truth shared by Blender NPR renderer, TTS/SFX/Subtitle generator, and video compositor.",
+  "type": "object",
+  "required": ["meta", "palette", "typography", "voice", "audio", "shots"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["width", "height", "fps", "total_frames", "duration_s", "title", "species_id", "habitat_archetype"],
+      "properties": {
+        "width": { "type": "integer", "default": 1080 },
+        "height": { "type": "integer", "default": 1920 },
+        "fps": { "type": "integer", "default": 30 },
+        "total_frames": { "type": "integer", "minimum": 1 },
+        "duration_s": { "type": "number", "minimum": 1 },
+        "title": { "type": "string" },
+        "species_id": { "type": "string" },
+        "habitat_archetype": { "type": "string" },
+        "watermark_text": { "type": "string" },
+        "seamless_loop": { "type": "boolean" }
+      }
+    },
+    "channel": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "watermark": { "type": "string" },
+        "language": { "type": "string" }
+      }
+    },
+    "species_ref": {
+      "type": "object",
+      "properties": {
+        "profile_path": { "type": "string" },
+        "fact_check_status": { "type": "string" }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["hex"],
+        "properties": {
+          "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "rgb": { "type": "array", "items": { "type": "integer" } },
+          "linear_rgba": { "type": "array", "items": { "type": "number" } }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": ["font_file", "caption", "callout_pill"],
+      "properties": {
+        "font_file": { "type": "string" },
+        "caption": {
+          "type": "object",
+          "properties": {
+            "y_center_px": { "type": "integer", "default": 1420 },
+            "font_size_px": { "type": "integer", "default": 72 },
+            "stroke_px": { "type": "integer", "default": 7 },
+            "fill_hex": { "type": "string", "default": "#FFFBFA" },
+            "active_hex": { "type": "string", "default": "#FBDA70" },
+            "stroke_hex": { "type": "string", "default": "#100909" }
+          }
+        },
+        "callout_pill": {
+          "type": "object",
+          "properties": {
+            "y_top_px": { "type": "integer", "default": 234 },
+            "height_px": { "type": "integer", "default": 92 },
+            "radius_px": { "type": "integer", "default": 24 },
+            "border_px": { "type": "integer", "default": 5 },
+            "font_size_px": { "type": "integer", "default": 44 },
+            "bg_hex": { "type": "string", "default": "#FEF2CF" },
+            "border_hex": { "type": "string", "default": "#080100" },
+            "text_hex": { "type": "string", "default": "#0E3334" }
+          }
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "required": ["edge_voice", "rate", "pitch", "full_text"],
+      "properties": {
+        "edge_voice": { "type": "string" },
+        "rate": { "type": "string" },
+        "pitch": { "type": "string" },
+        "full_text": { "type": "string" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "target_lufs": { "type": "number", "default": -14.0 },
+        "true_peak_db": { "type": "number", "default": -1.0 },
+        "bgm_below_vo_db": { "type": "number", "default": -19.0 },
+        "bgm_bpm": { "type": "integer", "default": 106 },
+        "pillar_ding_times_s": {
+          "type": "array",
+          "items": { "type": "number" }
+        }
+      }
+    },
+    "world_coords": { "type": "object" },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "stage", "frame_start", "frame_end", "start_s", "end_s", "narration_segment"],
+        "properties": {
+          "id": { "type": "integer" },
+          "stage": { "type": "string", "enum": ["A_wild", "B_enclosure", "C_plate"] },
+          "frame_start": { "type": "integer", "minimum": 1 },
+          "frame_end": { "type": "integer", "minimum": 1 },
+          "start_s": { "type": "number", "minimum": 0 },
+          "end_s": { "type": "number", "minimum": 0 },
+          "is_pillar_ding": { "type": "boolean" },
+          "narration_segment": { "type": "string" },
+          "camera": { "type": "object" },
+          "callout_pill": {
+            "type": ["object", "null"],
+            "properties": {
+              "text": { "type": "string" },
+              "start_s": { "type": "number" },
+              "end_s": { "type": "number" }
+            }
+          },
+          "caption_chunks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text"],
+              "properties": {
+                "text": { "type": "string" },
+                "highlight": { "type": "string" },
+                "start_s": { "type": "number" },
+                "end_s": { "type": "number" }
+              }
+            }
+          },
+          "sfx_cues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "time_s"],
+              "properties": {
+                "type": { "type": "string" },
+                "time_s": { "type": "number" },
+                "gain_db": { "type": "number" }
+              }
+            }
+          },
+          "image_prompt": { "type": "string" },
+          "video_prompt": { "type": "string" }
+        }
+      }
+    }
+  }
+}

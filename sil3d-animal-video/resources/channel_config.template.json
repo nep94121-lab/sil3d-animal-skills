@@ -1,0 +1,23 @@
+{
+  "channel_name": "Demo 3D",
+  "watermark": "@Demo3D",
+  "language": "vi",
+  "voice": "vi-VN-NamMinhNeural",
+  "voice_rate": "+4%",
+  "voice_pitch": "+0Hz",
+  "default_duration_s": 90,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "outline_px": 3.0,
+  "outline_hex": "#140703",
+  "target_lufs": -14.0,
+  "true_peak_db": -1.0,
+  "bgm_below_vo_db": -19.0,
+  "font_path": "C:/Users/Dell/Desktop/sil3d_remake/production/fonts/BeVietnamPro-ExtraBold.ttf",
+  "assets_library_dir": "C:/Users/Dell/Desktop/sil3d_assets_library",
+  "blender_exe": "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe",
+  "python_exe": "C:/ProgramData/miniconda3/python.EXE",
+  "ffmpeg_exe": "ffmpeg",
+  "ffprobe_exe": "ffprobe"
+}

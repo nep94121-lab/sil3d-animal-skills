@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sil3D Species Biology Profile",
+  "description": "Verified biological profile and husbandry bounds required before scripting or 3D modeling any animal video.",
+  "type": "object",
+  "required": [
+    "species_id",
+    "common_name_vi",
+    "scientific_name",
+    "habitat_archetype",
+    "taxonomy",
+    "anatomy_hooks",
+    "husbandry_bounds",
+    "natural_vs_myth_diet",
+    "top_mistakes",
+    "four_pillars",
+    "reproduction_and_trivia",
+    "welfare_red_flags_checked",
+    "citations",
+    "fact_check_status"
+  ],
+  "properties": {
+    "species_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "common_name_vi": { "type": "string" },
+    "common_name_en": { "type": "string" },
+    "scientific_name": { "type": "string" },
+    "habitat_archetype": {
+      "type": "string",
+      "enum": [
+        "terrestrial_invert",
+        "aquatic",
+        "reptile_amphibian",
+        "small_mammal",
+        "bird",
+        "large_pet_wildlife"
+      ]
+    },
+    "taxonomy": {
+      "type": "object",
+      "required": ["class", "order", "family", "commonly_confused_with"],
+      "properties": {
+        "class": { "type": "string" },
+        "order": { "type": "string" },
+        "family": { "type": "string" },
+        "commonly_confused_with": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "anatomy_hooks": {
+      "type": "object",
+      "required": ["respiration", "limb_or_count_rule", "stage_c_visual_reveal"],
+      "properties": {
+        "respiration": { "type": "string" },
+        "limb_or_count_rule": { "type": "string" },
+        "stage_c_visual_reveal": { "type": "string" },
+        "distinctive_features": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "husbandry_bounds": {
+      "type": "object",
+      "required": ["temp_c", "min_enclosure", "substrate_or_water", "ventilation_or_filtration"],
+      "properties": {
+        "temp_c": {
+          "type": "object",
+          "required": ["min", "max", "citation_ids"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "basking_max": { "type": "number" },
+            "lethal_note": { "type": "string" },
+            "citation_ids": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "humidity_pct": {
+          "type": "object",
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "gradient_note": { "type": "string" },
+            "citation_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "water_ph": {
+          "type": "object",
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "cycle_note": { "type": "string" },
+            "citation_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "uvb_or_lighting": { "type": "string" },
+        "min_enclosure": {
+          "type": "object",
+          "required": ["description", "citation_ids"],
+          "properties": {
+            "description": { "type": "string" },
+            "citation_ids": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "substrate_or_water": { "type": "string" },
+        "ventilation_or_filtration": { "type": "string" },
+        "social_structure": { "type": "string" }
+      }
+    },
+    "natural_vs_myth_diet": {
+      "type": "object",
+      "required": ["natural_staples", "calcium_or_supplements", "myth_or_toxic_foods"],
+      "properties": {
+        "natural_staples": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "calcium_or_supplements": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "myth_or_toxic_foods": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "top_mistakes": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["mistake", "biological_consequence", "visual_cue"],
+        "properties": {
+          "mistake": { "type": "string" },
+          "biological_consequence": { "type": "string" },
+          "visual_cue": { "type": "string" }
+        }
+      }
+    },
+    "four_pillars": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["number", "pill_label", "summary", "visual_prop"],
+        "properties": {
+          "number": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "pill_label": { "type": "string" },
+          "summary": { "type": "string" },
+          "visual_prop": { "type": "string" }
+        }
+      }
+    },
+    "reproduction_and_trivia": {
+      "type": "object",
+      "required": ["lifespan", "reproduction_summary", "comment_bait_fact"],
+      "properties": {
+        "lifespan": { "type": "string" },
+        "reproduction_summary": { "type": "string" },
+        "comment_bait_fact": { "type": "string" },
+        "citation_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "welfare_red_flags_checked": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["red_flag", "status", "note"],
+        "properties": {
+          "red_flag": { "type": "string" },
+          "status": { "type": "string", "enum": ["CLEAR", "FIXED", "BLOCKED"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "url", "accessed_date"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "accessed_date": { "type": "string" }
+        }
+      }
+    },
+    "debate_or_uncertainty_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fact_check_status": {
+      "type": "string",
+      "enum": ["PENDING", "VERIFIED_PASS", "NEEDS_CORRECTION", "BLOCKED_UNSAFE"]
+    },
+    "fact_checker_notes": { "type": "string" }
+  }
+}
