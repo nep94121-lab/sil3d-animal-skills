@@ -1,4 +1,4 @@
-# Bộ Brief Độc Lập Cho Đội Hình 11 Agent (Wave 0–4, `/swarm`)
+# Bộ Brief Độc Lập Cho Đội Hình 12 Agent (Wave 0A–4, `/swarm`)
 
 Mỗi brief dưới đây được thiết kế **tự đứng độc lập (self-contained)** để Coordinator truyền thẳng vào `swarm(action="add", name=..., model=..., brief=...)`. Giữ đúng **phạm vi sở hữu tệp độc quyền** để không agent nào ghi đè công việc của nhau.
 
@@ -6,12 +6,34 @@ Mỗi brief dưới đây được thiết kế **tự đứng độc lập (sel
 
 ---
 
-## Wave 0 — Tìm Đề Tài, Con Vật, Sản Phẩm & Dàn Ý Kịch Bản (Khi Chưa Chốt Đề Tài)
+## Wave 0A — Bước 1 Bắt Buộc: Phân Tích Video Mẫu Bằng `rea-video`
 
-### 0. `content-scout` (`gemini-helium-high`)
+### 0A. `video-analyst` (`gemini-4-neon-high`)
+```text
+Role: video-analyst (Mandatory Step 1 Reference Video Reverse-Engineer). Project root: {{PROJECT_ROOT}}.
+Owns exclusively: research/rea_ref/, research/reference_video_dna.md.
+Tool repo: https://github.com/JuneYaooo/rea-video (follow `sil3d-animal-video/references/video_analysis_protocol.md`).
+Task: Run BEFORE Wave 0B (`content-scout`) and BEFORE all production waves!
+1. Ensure `rea-video` is installed (`rea-video --help`). If missing, install per `video_analysis_protocol.md`.
+2. Analyze the reference/viral video at `{{REF_VIDEO_PATH}}` (place copy at `research/ref_videos/ref.mp4`):
+   - `rea-video survey research/ref_videos/ref.mp4 -o research/rea_ref` (when no external VLM is configured)
+   - `rea-video decompose research/ref_videos/ref.mp4 -o research/rea_ref --lang vi`
+   - `rea-video summary research/rea_ref/breakdown.json`
+3. Inspect `VIDEO.md`, `video/timeline.md`, `video/rhythm.md`, `video/look.md`, `video/cast.md`, `video/content.md`, plus `storyboard.jpg`, `audio.png`, key `shots/shot_XXX.jpg`, and listen to `stems/vocals.wav` & `stems/music.wav`.
+4. Run `rea-video review research/rea_ref`, fill `review_answers.json` from direct visual/audio inspection, then `rea-video apply-review research/rea_ref --by video-analyst`.
+5. Distill `research/reference_video_dna.md` with all 7 required sections: (1) viral formula one-liner, (2) 0–3s hook & closing loop bridge, (3) cut rhythm & shot durations, (4) camera grammar & physical hand swaps, (5) 2D overlays & palette, (6) voice/speed/BGM/SFX breakdown, (7) keep vs upgrade list.
+Done: Mark uncertain claims honestly as pending verification. Post `PASS` with key DNA highlights tagging @content-scout, @script-director, and @coordinator.
+```
+
+---
+
+## Wave 0B — Tìm Đề Tài, Con Vật, Sản Phẩm & Dàn Ý Kịch Bản (Khi Chưa Chốt Đề Tài)
+
+### 0B. `content-scout` (`gemini-helium-high`)
 ```text
 Role: content-scout (Autonomous Viral Animal, Pet-Product & Script-Concept Scout). Project root: {{PROJECT_ROOT}}.
 Owns exclusively: research/content_brief.json (and appends selected entry to assets_library/used_topics.json).
+Wait until: @video-analyst posts PASS (if Wave 0A runs). Read `research/reference_video_dna.md` first when present so hook structure, transformation count, and 3D visual appeal match the analyzed video DNA.
 Task: Follow `sil3d-animal-video/references/content_discovery_protocol.md` and output valid JSON matching `sil3d-animal-video/resources/content_brief.schema.json`.
 Mode: {{DISCOVERY_MODE}} (`animal_auto` | `product_angle` | `series_batch`). Selection policy: {{SELECTION_POLICY}} (`auto_pick` | `propose_first`). Optional focus group: {{PRIORITY_GROUP}}.
 Steps:
@@ -55,7 +77,7 @@ Done: Write audit table in `research/fact_check_report.md`. Set `VERIFIED_PASS` 
 Role: script-director (Narrative, Storyboard & Camera Choreography Director). Project root: {{PROJECT_ROOT}}.
 Owns exclusively: production/script.md, production/storyboard.json.
 Wait until: @bio-fact-checker posts VERIFIED_PASS.
-Task: Apply the Sil 3D **Natural Story-Driven Duration Law** & **Audio-First Uniform Voice Speed Law (`P0 VOICE_RATE_DRIFT / OUTRO_SPEEDUP`)** — ALWAYS synthesize/measure `edge-tts` at **ONE SINGLE UNIFORM natural `rate`** (`+6%` to `+12%` fixed from Beat 1 to final Beat, `max_tts_rate_pct <= +14%`, `rate_spread_pct <= 4%`, `max_atempo <= 1.03`, `outro_rate_pct <= median_rate_pct` & `outro_atempo <= 1.00`) BEFORE locking beat `start_s / end_s` and total frame count! Write the closing beat concisely and calmly (*"gọn lại, kể kiểu 'ồ...' trầm lắng thu về"*) — if longer than planned, trim phrasing naturally OR add `+1–2` bars (`+2.5–5.0 s`), NEVER speed up the voice or use a `native_rate_map` hack! Also enforce **Physical In-Camera Hand/Prop Swap Law (`P0 LAZY_POP_SWAP`)** (explicit `hand_prop_choreography` windows `approach -> grip -> lift/slide -> exit/enter -> lower -> settle/bounce` for EVERY lid/box/bowl/divider/forceps swap, keeping camera ON the swap!), **Earned Reason-Before-Fact & Conversational Storytelling Law** (ZERO unmotivated `"Bật mí / Fun Fact"` dumps, ZERO robotic `"Đó là..."` repetition; every biological fact MUST declare a visible `fact_trigger`, conversational `vid_02` bridges ending with `"...Vậy mà hồi đầu..."`), **Real Process Animations**, and **`4–5` multi-parameter habitat transformations** (`sil3d-animal-video/references/script_formula.md` & `sil3d-swarm-studio/references/cinematic_one_shot_camera.md`). Target: natural duration ({{WIDTH}}x{{HEIGHT}}, 30 fps).
+Task: If `research/reference_video_dna.md` exists (from Wave 0A `video-analyst`), read it FIRST to inherit the analyzed pacing, hook mechanics, camera grammar, overlay style, and upgrade list. Apply the Sil 3D **Natural Story-Driven Duration Law** & **Audio-First Uniform Voice Speed Law (`P0 VOICE_RATE_DRIFT / OUTRO_SPEEDUP`)** — ALWAYS synthesize/measure `edge-tts` at **ONE SINGLE UNIFORM natural `rate`** (`+6%` to `+12%` fixed from Beat 1 to final Beat, `max_tts_rate_pct <= +14%`, `rate_spread_pct <= 4%`, `max_atempo <= 1.03`, `outro_rate_pct <= median_rate_pct` & `outro_atempo <= 1.00`) BEFORE locking beat `start_s / end_s` and total frame count! Write the closing beat concisely and calmly (*"gọn lại, kể kiểu 'ồ...' trầm lắng thu về"*) — if longer than planned, trim phrasing naturally OR add `+1–2` bars (`+2.5–5.0 s`), NEVER speed up the voice or use a `native_rate_map` hack! Also enforce **Physical In-Camera Hand/Prop Swap Law (`P0 LAZY_POP_SWAP`)** (explicit `hand_prop_choreography` windows `approach -> grip -> lift/slide -> exit/enter -> lower -> settle/bounce` for EVERY lid/box/bowl/divider/forceps swap, keeping camera ON the swap!), **Earned Reason-Before-Fact & Conversational Storytelling Law** (ZERO unmotivated `"Bật mí / Fun Fact"` dumps, ZERO robotic `"Đó là..."` repetition; every biological fact MUST declare a visible `fact_trigger`, conversational `vid_02` bridges ending with `"...Vậy mà hồi đầu..."`), **Real Process Animations**, and **`4–5` multi-parameter habitat transformations** (`sil3d-animal-video/references/script_formula.md` & `sil3d-swarm-studio/references/cinematic_one_shot_camera.md`). Target: natural duration ({{WIDTH}}x{{HEIGHT}}, 30 fps).
 Mandatory camera & physics notes per shot:
 - Unified tabletop world (`LowBox / White Plate / Ideal Enclosure` on ONE honey-wood desk) + optional motivated-cut Stage A/D inserts (`cut_before=True`).
 - Multi-waypoint `animate_camera_spline_path()` (camera stays ON physical hand swaps + crisp `0.30–0.45 s` whip-glides, lenses `35–66 mm`, `AUTO_CLAMPED`, macro `>= 50%` width / `65–75%` face-on for counted features with external leader arrows only — zero `P0 VISUAL_CLAIM_MISMATCH` / `P0 ARROW_TARGET_MISS`).

@@ -1,6 +1,27 @@
 # Bộ Prompt Gọi Nhanh (Lưu Sẵn Để Copy 1 Chạm)
 
-Lưu sẵn các mẫu câu lệnh gọi trực tiếp skill `sil3d-swarm-studio` và `sil3d-animal-video` để bạn chỉ cần copy, thay tên con vật & thời lượng rồi chạy.
+Lưu sẵn các mẫu câu lệnh gọi trực tiếp skill `sil3d-swarm-studio` và `sil3d-animal-video` để bạn chỉ cần copy, thay đường dẫn video mẫu / tên con vật & thời lượng rồi chạy.
+
+---
+
+## 0. Prompt Full Quy Trình Từ Bước 1 (`rea-video` Phân Tích Video Trước → Tìm Con Vật/Sản Phẩm → Làm Video → QA 2 Lớp)
+
+```text
+/swarm Dùng cả 2 skill `sil3d-animal-video` và `sil3d-swarm-studio` chạy đầy đủ từ Bước 1 (tối đa 12 agent, Wave 0A–4):
+- Video mẫu / viral cần phân tích trước: [đường dẫn ref.mp4 hoặc link video]
+- Repo phân tích video: https://github.com/JuneYaooo/rea-video
+- Loài vật / sản phẩm: [tự tìm bằng content-scout (animal_auto / product_angle) HOẶC ghi rõ đề tài]
+- Chính sách chọn đề tài (`selection_policy`): [auto_pick / propose_first]
+- Thời lượng: Tự nhiên theo câu chuyện (~90–150s, đo TTS thật, KHÔNG ép 90s)
+- Giọng đọc & ngôn ngữ: Tiếng Việt (vi-VN-NamMinhNeural)
+- Watermark kênh: [@TenKenhCuaBan]
+
+Yêu cầu cứng:
+1. Wave 0A (`video-analyst`): PHẢI chạy `rea-video` phân tích toàn bộ video mẫu (nhịp cắt, góc máy, lớp phủ 2D, giọng/BGM/SFX) và khóa `research/reference_video_dna.md` TRƯỚC TIÊN rồi mới sang các bước sau.
+2. Wave 0B (`content-scout`): bám theo `reference_video_dna.md`, kiểm tra `assets_library/used_topics.json` chống trùng, chấm điểm >= 75/100 và lưu `research/content_brief.json` (bỏ qua nếu đã chốt sẵn đề tài).
+3. Wave 1 (`bio-researcher` -> `bio-fact-checker`): kiểm chứng cả dữ liệu sinh học lẫn góc sản phẩm sai/đúng, đạt `VERIFIED_PASS` trước khi viết kịch bản.
+4. Wave 2–4 (10 agent sản xuất & kiểm toán): lặp vòng sửa lỗi cho đến khi `geometry-physics-auditor` và `visual-final-qa` đều báo `PASS` (0 P0, 0 P1).
+```
 
 ---
 

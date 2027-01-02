@@ -1,21 +1,24 @@
 ---
 name: sil3d-animal-video
 description: >-
-  End-to-end production pipeline for Sil 3D-style vertical (9:16) 3D NPR cel-shaded educational short videos about ANY animal or pet (15s, 45s, or 90s). Includes autonomous viral topic, animal, pet-product, and script-concept discovery (`content-scout`) when no topic is pre-selected. Enforces a mandatory two-subagent biology research and independent fact-check gate before scripting or modeling, builds reusable 3D assets (procedural Blender 5.3+ or cleaned Tripo3D/Meshy GLB), writes viral 5-act loop scripts across 3 reusable stages, synthesizes voiceover with SFX/BGM, generates karaoke subtitles (SRT, ASS, burned-in Pillow), and verifies final MP4 outputs. Use whenever the user asks to create a Sil 3D-style animal video, auto-find viral animal/pet-product video ideas or scripts, write a viral pet/creature explainer script, research and verify animal husbandry facts for video, build reusable 3D animal/habitat NPR assets, or generate scene prompts for any species.
+  End-to-end production pipeline for Sil 3D-style vertical (9:16) 3D NPR cel-shaded educational short videos about ANY animal or pet. Step 1 ALWAYS reverse-engineers the reference/viral video using `rea-video` (https://github.com/JuneYaooo/rea-video) to lock `research/reference_video_dna.md` BEFORE autonomous topic/animal/pet-product discovery (`content-scout`), mandatory two-subagent biology research and independent fact-check gate (`VERIFIED_PASS`), reusable 3D assets (procedural Blender 5.3+ or cleaned Tripo3D/Meshy GLB), viral scripts, voiceover/SFX/BGM, karaoke subtitles (SRT, ASS, burned-in Pillow), and final MP4 QA. Use whenever the user asks to analyze a viral reference video and remake/adapt it, auto-find viral animal/pet-product ideas or scripts, create a Sil 3D-style animal video, verify animal husbandry facts, build reusable 3D NPR assets, or generate scene prompts.
 ---
 
 # Sil 3D Animal Video Factory (`sil3d-animal-video`)
 
 Quy trình khép kín để sản xuất video giáo dục 3D NPR cel-shaded dọc (`1080×1920`, `30 fps`, phong cách viền mực mảnh `#140703` như kênh **Sil 3D**) cho **MỌI loài vật** — từ côn trùng/giáp xác, cá/thủy sinh, bò sát/lưỡng cư, thú nhỏ, chim cảnh đến diorama thú cưng lớn & động vật hoang dã.
 
-## Kiến trúc tổng thể (8 Phase có cổng chặn chất lượng)
+## Kiến trúc tổng thể (9 Phase — Bước 1 bắt buộc phân tích video mẫu trước)
 
 ```text
 Phase 0: Intake & Preflight
    ↓
-Phase 0.5: [SUBAGENT 0] content-scout — Tự tìm loài vật, sản phẩm & dàn ý kịch bản (khi chưa chốt đề tài)
+Phase 0.1 [BƯỚC 1 — BẮT BUỘC]: [SUBAGENT 0A] video-analyst (rea-video: https://github.com/JuneYaooo/rea-video)
+                                → research/reference_video_dna.md
    ↓
-Phase 1: [SUBAGENT 1] bio-researcher → [SUBAGENT 2] bio-fact-checker  ⛔ GATE: VERIFIED_PASS
+Phase 0.5 [BƯỚC 2]: [SUBAGENT 0B] content-scout — Tự tìm loài vật, sản phẩm & dàn ý kịch bản (khi chưa chốt đề tài)
+   ↓
+Phase 1   [BƯỚC 3]: [SUBAGENT 1] bio-researcher → [SUBAGENT 2] bio-fact-checker  ⛔ GATE: VERIFIED_PASS
    ↓
 Phase 2: Script 5 Hồi + Storyboard 3 Sân Khấu → Re-check sinh học nhanh
    ↓
@@ -46,7 +49,14 @@ Thu thập (hoặc đọc từ bản sao của [channel_config.template.json](./
    - **Route C — Pure AI Keyframe / I2V** (nhảy thẳng sang [ai_prompt_templates.md](./references/ai_prompt_templates.md) sau Phase 2).
 6. Kiểm tra công cụ sẵn có: `Blender 5.3+` (`BLENDER_EEVEE`), `Python` (`edge_tts`, `PIL`, `cv2`, `numpy`, `scipy`, `faster_whisper`), `ffmpeg`/`ffprobe`, font hỗ trợ tiếng Việt (`BeVietnamPro-ExtraBold.ttf` hoặc tương đương).
 
-### Phase 0.5 — Tự tìm đề tài, loài vật, sản phẩm & dàn ý kịch bản (`content-scout`)
+### Phase 0.1 — Bước 1 Bắt Buộc: Phân tích video mẫu bằng `rea-video`
+- **Repo công cụ:** https://github.com/JuneYaooo/rea-video
+- Đọc toàn bộ [video_analysis_protocol.md](./references/video_analysis_protocol.md) trước khi chạy:
+1. **Luôn chạy TRƯỚC tiên** khi có video mẫu / video viral tham chiếu, mở format mới hoặc muốn nâng cấp nhịp dựng/góc máy. (Chỉ được tái sử dụng khi làm tập tiếp theo trong cùng series đã khóa sẵn `research/reference_video_dna.md`.)
+2. Chạy `rea-video survey` → `rea-video decompose --lang vi` → `rea-video summary` → xem ảnh/nghe stems → `rea-video review` → `rea-video apply-review`.
+3. Đúc kết **`research/reference_video_dna.md`** đủ 7 mục (công thức viral, hook `3s` & loop bridge, nhịp cắt, góc máy & thao tác tay, lớp phủ 2D & bảng màu, phân tích âm thanh/giọng/BGM/SFX, điểm giữ & điểm nâng cấp) để truyền cho `content-scout`, `script-director`, `lighting-camera-td`, `audio-sub-engineer` và `visual-final-qa`.
+
+### Phase 0.5 — Bước 2: Tự tìm đề tài, loài vật, sản phẩm & dàn ý kịch bản (`content-scout`)
 Đọc toàn bộ [content_discovery_protocol.md](./references/content_discovery_protocol.md) trước khi chạy (chỉ bỏ qua khi người dùng đã chốt sẵn loài vật + chủ đề cụ thể):
 1. Quét xu hướng bằng `search_web` theo 1 trong 3 chế độ (`mode`):
    - **`animal_auto`**: tự tìm loài vật có sai lầm nuôi phổ biến và dễ dựng 3D NPR (phủ 6 nhóm môi trường sống).
@@ -138,7 +148,8 @@ Thu thập (hoặc đọc từ bản sao của [channel_config.template.json](./
 
 | Thư mục | Tệp | Chức năng |
 | :--- | :--- | :--- |
-| `references/` | [content_discovery_protocol.md](./references/content_discovery_protocol.md) | Giao thức Phase 0.5 / Wave 0 `content-scout`: tự tìm loài vật, sản phẩm, ma trận 100 điểm & chống trùng |
+| `references/` | [video_analysis_protocol.md](./references/video_analysis_protocol.md) | **Bước 1 bắt buộc:** phân tích ngược video mẫu bằng `rea-video` (https://github.com/JuneYaooo/rea-video) → `research/reference_video_dna.md` |
+| `references/` | [content_discovery_protocol.md](./references/content_discovery_protocol.md) | Giao thức Phase 0.5 / Wave 0B `content-scout`: tự tìm loài vật, sản phẩm, ma trận 100 điểm & chống trùng |
 | `references/` | [biology_research_protocol.md](./references/biology_research_protocol.md) | Giao thức 2 subagent `bio-researcher` & `bio-fact-checker` + cờ đỏ 6 nhóm loài |
 | `references/` | [script_formula.md](./references/script_formula.md) | Công thức 5 hồi, định mức `15s/45s/90s`, meta-prompt & 3 ví dụ đa loài |
 | `references/` | [habitat_blueprints.md](./references/habitat_blueprints.md) | Bản thiết kế 3D cho 6 nhóm môi trường sống & cấu trúc kho tài nguyên chung |
@@ -171,6 +182,23 @@ Dùng skill `sil3d-animal-video` làm một video giáo dục 3D NPR phong cách
 Yêu cầu bắt buộc:
 1. Chạy đủ 2 subagent độc lập `bio-researcher` -> `bio-fact-checker` và dừng chờ `VERIFIED_PASS` trước khi viết kịch bản.
 2. Lưu `species_profile.json`, `fact_check_report.md`, `script.md`, `storyboard.json`, tài nguyên 3D, `master_audio.wav`, `subtitles.srt`, `subtitles.ass`, video MP4 cuối và báo cáo QA có SHA-256.
+```
+
+### Full quy trình từ Bước 1 (Phân tích video mẫu bằng `rea-video` trước → Làm video)
+
+```text
+Dùng skill `sil3d-animal-video` chạy đủ quy trình từ Bước 1:
+- Video mẫu / viral cần phân tích trước: [đường dẫn ref.mp4 hoặc link video]
+- Repo phân tích video: https://github.com/JuneYaooo/rea-video
+- Loài vật / sản phẩm: [tự tìm bằng content-scout (animal_auto / product_angle) HOẶC ghi rõ đề tài]
+- Chính sách chọn đề tài: [auto_pick / propose_first]
+- Thời lượng: Tự nhiên theo câu chuyện (~90–150s, đo TTS thật, KHÔNG ép 90s)
+- Watermark kênh: [@TenKenhCuaBan]
+
+Thứ tự bắt buộc:
+1. Chạy Phase 0.1 (`video-analyst` dùng `rea-video`) phân tích toàn bộ video mẫu và lưu `research/reference_video_dna.md` TRƯỚC khi làm bất kỳ bước nào khác.
+2. Chạy Phase 0.5 (`content-scout`) bám theo `reference_video_dna.md` để chốt đề tài/sản phẩm (bỏ qua nếu đã ghi rõ đề tài).
+3. Chạy Phase 1 (`bio-researcher` -> `bio-fact-checker`) đạt `VERIFIED_PASS` trước khi viết kịch bản và sản xuất video.
 ```
 
 ### Tự tìm con vật / sản phẩm & tự nghĩ kịch bản (Phase 0.5)

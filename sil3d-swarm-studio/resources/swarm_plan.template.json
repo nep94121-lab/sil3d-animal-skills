@@ -1,9 +1,10 @@
 {
   "goal": {
     "title": "Sil 3D Swarm Zero-Defect Video",
-    "line": "Up to 11 specialists discover, build, and verify a physics-clean NPR video."
+    "line": "Up to 12 specialists analyze a reference video, discover topics, build, and verify a physics-clean NPR video."
   },
   "tasks": {
+    "video-analyst": "Reverse-engineer reference video via rea-video and lock DNA brief",
     "content-scout": "Scout viral animal/product topic, score, and draft concept brief",
     "bio-researcher": "Research verified species biology and care bounds",
     "bio-fact-checker": "Independently audit facts and welfare red flags",
@@ -17,6 +18,12 @@
     "visual-final-qa": "Verify MP4 specs, motion strips, and visual DNA"
   },
   "threads": [
+    {
+      "id": "t-video-analysis",
+      "title": "Step 1: Reference video analysis (rea-video)",
+      "goal": "Extract pacing, camera, audio, overlay & viral DNA before production.",
+      "tasks": ["video-analyst"]
+    },
     {
       "id": "t-discovery",
       "title": "Topic, product & script concept scouting",
