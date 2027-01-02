@@ -1,9 +1,10 @@
 {
   "goal": {
     "title": "Sil 3D Swarm Zero-Defect Video",
-    "line": "10 specialists build and verify a physics-clean NPR video."
+    "line": "Up to 11 specialists discover, build, and verify a physics-clean NPR video."
   },
   "tasks": {
+    "content-scout": "Scout viral animal/product topic, score, and draft concept brief",
     "bio-researcher": "Research verified species biology and care bounds",
     "bio-fact-checker": "Independently audit facts and welfare red flags",
     "script-director": "Write 5-act script, cameras, and motion plan",
@@ -16,6 +17,12 @@
     "visual-final-qa": "Verify MP4 specs, motion strips, and visual DNA"
   },
   "threads": [
+    {
+      "id": "t-discovery",
+      "title": "Topic, product & script concept scouting",
+      "goal": "Pick a non-duplicate viral animal/product concept with strong 3D hooks.",
+      "tasks": ["content-scout"]
+    },
     {
       "id": "t-science",
       "title": "Biology research & fact-check gate",

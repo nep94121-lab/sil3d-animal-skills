@@ -1,12 +1,12 @@
 ---
 name: sil3d-swarm-studio
 description: >-
-  Multi-agent /swarm production orchestrator for Sil 3D-style vertical (9:16) 3D NPR cel-shaded animal and explainer videos. Splits work across 10 specialized agents with zero overloading (biology researcher, independent fact-checker, script director, texture artist, asset modeler, physics animator, lighting/camera TD, audio/subtitle engineer, automated 3D BVH physics/texture auditor, and visual final QA) and enforces a strict zero-defect fix loop eliminating wall clipping, mesh interpenetration, floating props, missing textures, inconsistent lighting, and unnatural camera zoom or motion. Use whenever the user invokes /swarm with sil3d-animal-video or asks to divide a 3D video project cleanly across parallel agents until zero defects remain.
+  Multi-agent /swarm production orchestrator for Sil 3D-style vertical (9:16) 3D NPR cel-shaded animal and explainer videos. Splits work across Wave 0 (`content-scout` for autonomous viral animal, pet-product, and script-concept discovery) plus 4 production Waves (up to 11 specialized agents total) with zero overloading (content scout, biology researcher, independent fact-checker, script director, texture artist, asset modeler, physics animator, lighting/camera TD, audio/subtitle engineer, automated 3D BVH physics/texture auditor, and visual final QA) and enforces a strict zero-defect fix loop eliminating wall clipping, mesh interpenetration, floating props, missing textures, inconsistent lighting, and unnatural camera zoom or motion. Use whenever the user invokes /swarm with sil3d-animal-video, asks to auto-find viral animal/pet-product ideas and produce a video, or asks to divide a 3D video project cleanly across parallel agents until zero defects remain.
 ---
 
 # Sil 3D Swarm Studio (`sil3d-swarm-studio`)
 
-Skill điều phối **10 agent chuyên trách song song** trên bảng `/swarm` để sản xuất video 3D NPR phong cách **Sil 3D** với chất lượng cao nhất — **không gom việc, không làm ẩu, không bỏ qua kiểm tra vật lý**. Kết hợp trực tiếp với [sil3d-animal-video](../sil3d-animal-video/SKILL.md).
+Skill điều phối **tối đa 11 agent chuyên trách song song (Wave 0 + 4 Wave sản xuất)** trên bảng `/swarm` để sản xuất video 3D NPR phong cách **Sil 3D** với chất lượng cao nhất — **không gom việc, không làm ẩu, không bỏ qua kiểm tra vật lý**. Kết hợp trực tiếp với [sil3d-animal-video](../sil3d-animal-video/SKILL.md). Khi người dùng chưa chốt đề tài/con vật/sản phẩm, **Wave 0 (`content-scout`)** tự động quét xu hướng, chống trùng lặp và dựng dàn ý kịch bản trước khi mở Wave 1.
 
 ## Triết lý cốt lõi: 1 Agent = 1 Nghề = 0 Lỗi Vật Lý
 
@@ -19,11 +19,14 @@ Tuyệt đối **không** giao 1 agent vừa dựng hình vừa vẽ texture v�
 
 ---
 
-## Kiến trúc 4 Wave — Đội hình 10 Agent Chuyên Biệt
+## Kiến trúc 5 Wave — Đội hình 11 Agent Chuyên Biệt
+
+> **Ghi chú:** **Wave 0 (`content-scout`)** tự chạy khi người dùng để trống loài vật/sản phẩm/kịch bản hoặc yêu cầu tự tìm ý tưởng viral. Nếu người dùng đã chốt sẵn loài vật + chủ đề cụ thể, bỏ qua Wave 0 và chạy thẳng đội hình 10 agent (Wave 1–4).
 
 | Wave | Roster Name | Model đề xuất | Sở hữu độc quyền (Files) | Nhiệm vụ duy nhất |
 | :-: | :--- | :--- | :--- | :--- |
-| **1** | `bio-researcher` | `gemini-helium-high` | `research/species_profile.json` | Tìm thuộc tính sống, giải phẫu, thông số nuôi (≥2 nguồn/số) |
+| **0** | `content-scout` | `gemini-helium-high` | `research/content_brief.json` (+ cập nhật `assets_library/used_topics.json`) | Tự tìm loài vật, sản phẩm thú cưng sai/đúng & dàn ý kịch bản (`>= 75/100`), chống trùng lặp; xuất `auto_pick` hoặc `propose_first` Top 5 |
+| **1** | `bio-researcher` | `gemini-helium-high` | `research/species_profile.json` | Tìm thuộc tính sống, giải phẫu, thông số nuôi (≥2 nguồn/số); đọc `content_brief.json` nếu Wave 0 đã chạy |
 | **1** | `bio-fact-checker` | `gemini-4-neon-high` | `research/fact_check_report.md` | Phản biện độc lập, chặn cờ đỏ phúc lợi (`VERIFIED_PASS` gate) |
 | **2** | `script-director` | `gemini-4-neon-high` | `production/script.md`, `production/storyboard.json` | Kịch bản **`90–150s`** (`4–5` biến đổi đa thông số + Action-Proof/Counterfactual + `3–4` Fun-Fact/Vòng đời, `210–240` syl/m), bàn hợp nhất, spline/overlays |
 | **2** | `texture-artist` | `gemini-helium-high` | `production/blender/textures/*.png`, `qa/texture_sheet.png` | Vẽ 100% texture 2D nét minh họa (gỗ, tường, nền, lá, da/vỏ, nhãn) |
@@ -43,6 +46,7 @@ Tuyệt đối **không** giao 1 agent vừa dựng hình vừa vẽ texture v�
    - Sao chép [swarm_plan.template.json](./resources/swarm_plan.template.json) vào `<appData>/brain/<conv_id>/.system_generated/swarm/plan.json` và chỉnh tên chủ đề.
 2. **Đọc brief mẫu & bắn theo từng Wave:**
    - Lấy đúng brief đầy đủ từng agent từ [swarm_roster_briefs.md](./references/swarm_roster_briefs.md).
+   - **Wave 0** (`content-scout` — chỉ chạy khi chưa chốt loài vật/sản phẩm/góc kịch bản): xuất `research/content_brief.json`. Nếu `selection_policy: auto_pick` (`READY_FOR_BIO_RESEARCH`) thì nối thẳng sang Wave 1; nếu `propose_first` (`AWAITING_USER_CHOICE`) thì dừng trình bày Top 5 chờ người dùng chọn số `1..5`.
    - **Wave 1** (`bio-researcher` → `bio-fact-checker`): chỉ mở Wave 2 sau khi có **`VERIFIED_PASS`**.
    - **Wave 2** (`script-director` + `texture-artist`): chạy song song, chốt storyboard + `qa/texture_sheet.png`.
    - **Wave 3** (`asset-modeler` → `physics-animator` → `lighting-camera-td`) nối tiếp trên file `.blend`, **trong khi `audio-sub-engineer` chạy song song 100%!**
@@ -69,8 +73,8 @@ Exit code `0` = **`PASS` (0 lỗi P0)** · Exit code `2` = **`FAIL` (in bảng l
 
 | Thư mục | Tệp | Chức năng |
 | :--- | :--- | :--- |
-| `references/` | [quick_launch_prompts.md](./references/quick_launch_prompts.md) | Bộ prompt copy 1 chạm (swarm 10 agent, solo, 3 ví dụ loài, sửa bù) |
-| `references/` | [swarm_roster_briefs.md](./references/swarm_roster_briefs.md) | 10 brief độc lập copy-ready cho từng agent trong `/swarm` |
+| `references/` | [quick_launch_prompts.md](./references/quick_launch_prompts.md) | Bộ prompt copy 1 chạm (swarm 10–11 agent, tự tìm đề tài/sản phẩm, solo, 3 ví dụ loài, sửa bù) |
+| `references/` | [swarm_roster_briefs.md](./references/swarm_roster_briefs.md) | 11 brief độc lập copy-ready cho từng agent (Wave 0–4) trong `/swarm` |
 | `references/` | [cinematic_one_shot_camera.md](./references/cinematic_one_shot_camera.md) | Ngữ pháp quay phim 6-video Sil 3D: bàn hợp nhất, spline liên tục `8–20s`, cắt có động cơ, hero fill `35–55%`, `mad_p90` & 5 đồ họa 2D |
 | `references/` | [physics_textures_camera_standards.md](./references/physics_textures_camera_standards.md) | Tiêu chuẩn cứng về vật lý, texture 100%, ánh sáng, zoom/motion camera |
 | `references/` | [zero_defect_qa_loop.md](./references/zero_defect_qa_loop.md) | Ma trận mã lỗi `P0/P1/P2`, định tuyến sửa và quy trình tái kiểm |
@@ -94,4 +98,21 @@ Yêu cầu cứng:
 2. Chặn cứng cổng khoa học: `bio-researcher` -> `bio-fact-checker` phải đạt `VERIFIED_PASS` trước khi viết kịch bản.
 3. Chạy đủ `texture-artist` (100% bề mặt có texture), `physics-animator` (snap/settle/BVHTree/clamp không xuyên tường, không khối xuyên khối, không lơ lửng), và `lighting-camera-td` (Standard, nắng nhất quán, Bezier zoom/dolly mượt).
 4. Lặp vòng sửa lỗi với `geometry-physics-auditor` (`audit_3d_scene.py`) và `visual-final-qa` (`final_ab_comparison.png` + `motion_strips.png`) cho đến khi CẢ HAI báo `PASS` với 0 lỗi P0 và 0 lỗi P1.
+```
+
+## Prompt gọi `/swarm` Tự Động 100% (11 Agent: Tự tìm con vật / sản phẩm + Tự nghĩ kịch bản)
+
+```text
+/swarm Dùng cả 2 skill `sil3d-animal-video` và `sil3d-swarm-studio` ở chế độ tự động 11 agent (Wave 0–4):
+- Chế độ tìm đề tài (`mode`): [animal_auto / product_angle / series_batch]
+- Chính sách chọn (`selection_policy`): auto_pick
+- Nhóm ưu tiên (tùy chọn): [tất cả 6 nhóm / thủy sinh / côn trùng / bò sát / thú nhỏ / chim / thú cưng lớn]
+- Thời lượng: Tự nhiên theo câu chuyện (~90–150s, đo TTS thật, KHÔNG ép 90s)
+- Giọng đọc & ngôn ngữ: Tiếng Việt (vi-VN-NamMinhNeural)
+- Watermark kênh: [@TenKenhCuaBan]
+
+Yêu cầu cứng:
+1. Chạy Wave 0 `content-scout`: đọc `assets_library/used_topics.json` chống trùng, chấm điểm thang 100 (>= 75), lưu `research/content_brief.json` đúng `content_brief.schema.json`, tự chốt ứng viên #1 (`READY_FOR_BIO_RESEARCH`) và nối thẳng sang Wave 1.
+2. Tuyệt đối KHÔNG bỏ qua cổng khoa học: `bio-researcher` -> `bio-fact-checker` kiểm chứng cả thông số sinh học lẫn sản phẩm sai/đúng, phải đạt `VERIFIED_PASS` trước khi viết kịch bản.
+3. Chạy đủ Wave 2–4 (10 agent sản xuất & kiểm toán) cho đến khi `geometry-physics-auditor` và `visual-final-qa` đều báo `PASS` (0 P0, 0 P1).
 ```

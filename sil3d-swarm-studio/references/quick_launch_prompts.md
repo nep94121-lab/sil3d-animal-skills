@@ -4,7 +4,7 @@ Lưu sẵn các mẫu câu lệnh gọi trực tiếp skill `sil3d-swarm-studio`
 
 ---
 
-## 1. Prompt gọi `/swarm` 10 Agent không lỗi (chính)
+## 1. Prompt gọi `/swarm` 10 Agent không lỗi (khi đã có sẵn loài vật/chủ đề)
 
 ```text
 /swarm Dùng cả 2 skill `sil3d-animal-video` và `sil3d-swarm-studio` để làm video 3D NPR phong cách Sil 3D:
@@ -19,6 +19,41 @@ Yêu cầu cứng:
 3. Áp dụng **Luật Biến Đổi Đa Thông Số kiểu Isopod (`4–5` biến đổi môi trường sống)**, **Action-Proof + Counterfactual (`✗` vs `✓`)** cho mọi siêu năng lực/cơ quan/nguy cơ, và **Hồi Fun-Fact & Vòng Đời (`3–4` fun-fact trực quan)**.
 4. Chạy đủ `texture-artist` (100% bề mặt có texture), `physics-animator` (snap/settle/BVHTree/clamp không xuyên tường, không khối xuyên khối, không lơ lửng), và `lighting-camera-td` (Standard, bàn hợp nhất, spline mượt `animate_camera_spline_path`, macro `>= 50%` width).
 5. Lặp vòng sửa lỗi với `geometry-physics-auditor` (`audit_3d_scene.py`) và `visual-final-qa` (chặn cứng `P0 VISUAL_CLAIM_MISMATCH` và `P0 ACTION_PROOF_MISSING`) cho đến khi CẢ HAI báo `PASS` với 0 lỗi P0 và 0 lỗi P1.
+```
+
+---
+
+## 1B. Prompt `/swarm` Tự Động 100% (11 Agent — Tự tìm con vật / sản phẩm + Tự nghĩ kịch bản)
+
+```text
+/swarm Dùng cả 2 skill `sil3d-animal-video` và `sil3d-swarm-studio` ở chế độ tự động 11 agent (Wave 0–4):
+- Chế độ tìm đề tài (`mode`): [animal_auto / product_angle / series_batch]
+- Chính sách chọn (`selection_policy`): auto_pick
+- Nhóm loài / sản phẩm ưu tiên (tùy chọn): [tất cả 6 nhóm / thủy sinh / côn trùng / bò sát / thú nhỏ / chim / thú cưng lớn]
+- Thời lượng: Tự nhiên theo câu chuyện (~90–150s, đo TTS thật, KHÔNG ép 90s)
+- Giọng đọc & ngôn ngữ: Tiếng Việt (vi-VN-NamMinhNeural)
+- Watermark kênh: [@TenKenhCuaBan]
+
+Yêu cầu cứng:
+1. Chạy Wave 0 `content-scout`: kiểm tra `assets_library/used_topics.json` chống trùng, quét xu hướng mới, chấm điểm thang 100 (>= 75), lưu `research/content_brief.json` đúng `content_brief.schema.json`, tự chốt ứng viên #1 (`READY_FOR_BIO_RESEARCH`) và cập nhật `used_topics.json`.
+2. Cổng khoa học bắt buộc: `bio-researcher` -> `bio-fact-checker` phải kiểm chứng cả dữ liệu sinh học lẫn góc sản phẩm sai/đúng, đạt `VERIFIED_PASS` trước khi viết kịch bản.
+3. Chạy đủ Wave 2–4 (10 agent sản xuất & kiểm toán) đến khi `geometry-physics-auditor` và `visual-final-qa` đều báo `PASS` (0 P0, 0 P1).
+```
+
+---
+
+## 1C. Prompt Chỉ Tìm Top 5 Ý Tưởng Con Vật / Sản Phẩm + Kịch Bản Để Chọn Trước
+
+```text
+Dùng skill `sil3d-animal-video` (`Phase 0.5 content-scout`) để săn Top 5 ý tưởng video Sil 3D cho tôi chọn trước:
+- Chế độ (`mode`): [animal_auto / product_angle / series_batch]
+- Chính sách chọn (`selection_policy`): propose_first
+- Nhóm ưu tiên (tùy chọn): [tất cả 6 nhóm / phụ kiện thú cưng hay mua nhầm]
+
+Yêu cầu:
+1. Đọc `assets_library/used_topics.json` để tránh trùng đề tài đã làm.
+2. Lưu `research/content_brief.json` đúng `content_brief.schema.json` với `handoff_status: "AWAITING_USER_CHOICE"`.
+3. Trình bày bảng Top 5 gồm: Loài vật, Sản phẩm sai → đúng, Hook 3s, 4–5 biến đổi dự kiến, `fact_triggers`, tổng điểm `/100`, rồi DỪNG chờ tôi chọn số 1–5 trước khi chạy `bio-researcher`.
 ```
 
 ---

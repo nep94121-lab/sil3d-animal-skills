@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sil 3D Content Discovery Brief",
+  "description": "Output schema for autonomous viral animal, pet-product, and script-concept scouting (Phase 0.5 / Wave 0 content-scout).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "selection_policy",
+    "discovery_queries",
+    "checked_used_topics_path",
+    "candidates",
+    "selected_candidate_rank",
+    "selection_rationale",
+    "handoff_status"
+  ],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["animal_auto", "product_angle", "series_batch"]
+    },
+    "selection_policy": {
+      "type": "string",
+      "enum": ["auto_pick", "propose_first"]
+    },
+    "discovery_queries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "checked_used_topics_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rank",
+          "topic_slug",
+          "species_vi",
+          "species_scientific",
+          "habitat_archetype",
+          "product_focus",
+          "hook_3s",
+          "preliminary_transformations",
+          "fact_triggers",
+          "loop_bridge",
+          "scores",
+          "trend_sources"
+        ],
+        "properties": {
+          "rank": { "type": "integer", "minimum": 1 },
+          "topic_slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "species_vi": { "type": "string", "minLength": 1 },
+          "species_scientific": { "type": "string", "minLength": 1 },
+          "habitat_archetype": {
+            "type": "string",
+            "enum": [
+              "terrestrial_invert",
+              "aquatic",
+              "reptile_amphibian",
+              "small_mammal",
+              "bird",
+              "companion_wildlife"
+            ]
+          },
+          "product_focus": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["wrong_product", "right_product", "product_role_note"],
+            "properties": {
+              "wrong_product": { "type": "string", "minLength": 1 },
+              "right_product": { "type": "string", "minLength": 1 },
+              "product_role_note": { "type": "string", "minLength": 1 }
+            }
+          },
+          "hook_3s": { "type": "string", "minLength": 1 },
+          "preliminary_transformations": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 5,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "fact_triggers": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "loop_bridge": { "type": "string", "minLength": 1 },
+          "scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "common_mistake_25",
+              "visual_3d_20",
+              "bio_twist_20",
+              "science_safety_15",
+              "product_engagement_10",
+              "novelty_10",
+              "total_100"
+            ],
+            "properties": {
+              "common_mistake_25": { "type": "integer", "minimum": 0, "maximum": 25 },
+              "visual_3d_20": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "bio_twist_20": { "type": "integer", "minimum": 0, "maximum": 20 },
+              "science_safety_15": { "type": "integer", "minimum": 0, "maximum": 15 },
+              "product_engagement_10": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "novelty_10": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "total_100": { "type": "integer", "minimum": 0, "maximum": 100 }
+            }
+          },
+          "trend_sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "selected_candidate_rank": {
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "selection_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "handoff_status": {
+      "type": "string",
+      "enum": ["READY_FOR_BIO_RESEARCH", "AWAITING_USER_CHOICE"]
+    }
+  }
+}

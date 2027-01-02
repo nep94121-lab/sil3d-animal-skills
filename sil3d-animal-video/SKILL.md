@@ -1,17 +1,19 @@
 ---
 name: sil3d-animal-video
 description: >-
-  End-to-end production pipeline for Sil 3D-style vertical (9:16) 3D NPR cel-shaded educational short videos about ANY animal or pet (15s, 45s, or 90s). Enforces a mandatory two-subagent biology research and independent fact-check gate before scripting or modeling, builds reusable 3D assets (procedural Blender 5.3+ or cleaned Tripo3D/Meshy GLB), writes viral 5-act loop scripts across 3 reusable stages, synthesizes voiceover with SFX/BGM, generates karaoke subtitles (SRT, ASS, burned-in Pillow), and verifies final MP4 outputs. Use whenever the user asks to create a Sil 3D-style animal video, write a viral pet/creature explainer script, research and verify animal husbandry facts for video, build reusable 3D animal/habitat NPR assets, or generate scene prompts for any species.
+  End-to-end production pipeline for Sil 3D-style vertical (9:16) 3D NPR cel-shaded educational short videos about ANY animal or pet (15s, 45s, or 90s). Includes autonomous viral topic, animal, pet-product, and script-concept discovery (`content-scout`) when no topic is pre-selected. Enforces a mandatory two-subagent biology research and independent fact-check gate before scripting or modeling, builds reusable 3D assets (procedural Blender 5.3+ or cleaned Tripo3D/Meshy GLB), writes viral 5-act loop scripts across 3 reusable stages, synthesizes voiceover with SFX/BGM, generates karaoke subtitles (SRT, ASS, burned-in Pillow), and verifies final MP4 outputs. Use whenever the user asks to create a Sil 3D-style animal video, auto-find viral animal/pet-product video ideas or scripts, write a viral pet/creature explainer script, research and verify animal husbandry facts for video, build reusable 3D animal/habitat NPR assets, or generate scene prompts for any species.
 ---
 
 # Sil 3D Animal Video Factory (`sil3d-animal-video`)
 
 Quy trình khép kín để sản xuất video giáo dục 3D NPR cel-shaded dọc (`1080×1920`, `30 fps`, phong cách viền mực mảnh `#140703` như kênh **Sil 3D**) cho **MỌI loài vật** — từ côn trùng/giáp xác, cá/thủy sinh, bò sát/lưỡng cư, thú nhỏ, chim cảnh đến diorama thú cưng lớn & động vật hoang dã.
 
-## Kiến trúc tổng thể (7 Phase có cổng chặn chất lượng)
+## Kiến trúc tổng thể (8 Phase có cổng chặn chất lượng)
 
 ```text
 Phase 0: Intake & Preflight
+   ↓
+Phase 0.5: [SUBAGENT 0] content-scout — Tự tìm loài vật, sản phẩm & dàn ý kịch bản (khi chưa chốt đề tài)
    ↓
 Phase 1: [SUBAGENT 1] bio-researcher → [SUBAGENT 2] bio-fact-checker  ⛔ GATE: VERIFIED_PASS
    ↓
@@ -34,7 +36,7 @@ Phase 6: [INDEPENDENT] qa-verifier (ffprobe, motion, visual A/B, anti-clipping, 
 
 ### Phase 0 — Tiếp nhận & kiểm tra môi trường
 Thu thập (hoặc đọc từ bản sao của [channel_config.template.json](./resources/channel_config.template.json)):
-1. **Loài vật & chủ đề góc nhìn** (ví dụ: *Cá Betta trong bình tròn*, *Hamster dùng mùn cưa thông*, *Tắc kè hoa thiếu UVB*).
+1. **Loài vật & chủ đề góc nhìn** (ví dụ: *Cá Betta trong bình tròn*, *Hamster dùng mùn cưa thông*, *Tắc kè hoa thiếu UVB*). Nếu người dùng **để trống** hoặc yêu cầu *tự tìm con vật / sản phẩm / kịch bản hot*, tự động chuyển sang **Phase 0.5 (`content-scout`)** trước khi nghiên cứu sinh học.
 2. **Thời lượng mục tiêu (`Natural Story-Driven Duration Law`):** **KHÔNG BAO GIỜ ép thời lượng vào một con số cứng kiểu `90 s`!** Hãy đo thời lượng đọc tự nhiên của TTS (`max_atempo <= 1.02`, không tua nhanh!) cộng đủ khoảng thở cho thao tác tay vật lý và biến đổi hiện trường (khung tự nhiên điển hình của Sil 3D là **`~90–150 s`**, ví dụ `vid_02` = `121.3 s`, `vid_01` = `91.7 s`, `vid_06` = `148.9 s`). Chế độ **`15s` / `45s` CHỈ dùng cho teaser/rút gọn**!
 3. **Ngôn ngữ & giọng đọc (`Uniform Voice Speed & Calm Outro Law`):** Mặc định Tiếng Việt (`vi-VN-NamMinhNeural`), **Audio-First**: LUÔN tổng hợp/đo `edge-tts` ở **MỘT mức `rate` đồng đều duy nhất** cho toàn bộ các beat (VD `+6%` đến `+12%` cố định từ Beat 1 tới Beat kết) TRƯỚC khi khóa `start_s / end_s` và tổng số frame! **Ngưỡng cứng:** `max_tts_rate_pct <= +14%`, `rate_spread_pct = max - min <= 4%` (ưu tiên `0%`), `max_atempo <= 1.03`, và **`outro_rate_pct <= median_rate_pct` & `outro_atempo <= 1.00`** (beat kết tuyệt đối không tăng tốc; kể gọn trầm lắng kiểu *"ồ..."* thu về — dài quá thì rút chữ tự nhiên hoặc thêm `+1–2` ô nhịp `+2.5–5.0 s`, **CẤM** dùng `native_rate_map` đẩy `+30%..+100%` để giấu `atempo`!).
 4. **Nhóm môi trường sống (1 trong 6):** xem [habitat_blueprints.md](./references/habitat_blueprints.md).
@@ -43,6 +45,18 @@ Thu thập (hoặc đọc từ bản sao của [channel_config.template.json](./
    - **Route B — Hybrid AI 3D + Blender** (Tripo3D/Meshy/Hunyuan3D `.glb` → làm sạch & áp toon shader bằng [import_clean_glb.py](./scripts/import_clean_glb.py)).
    - **Route C — Pure AI Keyframe / I2V** (nhảy thẳng sang [ai_prompt_templates.md](./references/ai_prompt_templates.md) sau Phase 2).
 6. Kiểm tra công cụ sẵn có: `Blender 5.3+` (`BLENDER_EEVEE`), `Python` (`edge_tts`, `PIL`, `cv2`, `numpy`, `scipy`, `faster_whisper`), `ffmpeg`/`ffprobe`, font hỗ trợ tiếng Việt (`BeVietnamPro-ExtraBold.ttf` hoặc tương đương).
+
+### Phase 0.5 — Tự tìm đề tài, loài vật, sản phẩm & dàn ý kịch bản (`content-scout`)
+Đọc toàn bộ [content_discovery_protocol.md](./references/content_discovery_protocol.md) trước khi chạy (chỉ bỏ qua khi người dùng đã chốt sẵn loài vật + chủ đề cụ thể):
+1. Quét xu hướng bằng `search_web` theo 1 trong 3 chế độ (`mode`):
+   - **`animal_auto`**: tự tìm loài vật có sai lầm nuôi phổ biến và dễ dựng 3D NPR (phủ 6 nhóm môi trường sống).
+   - **`product_angle`**: tự tìm sản phẩm/phụ kiện/thức ăn thú cưng bán chạy hoặc hay bị mua nhầm (`sản phẩm sai → biến cố → giải mã sinh học → tay vật lý đổi sản phẩm đúng`, trung thực khoa học 100%).
+   - **`series_batch`**: lập lịch `5–10` đề tài/sản phẩm liên tiếp không trùng lặp.
+2. Đọc lịch sử **`assets_library/used_topics.json`** để loại trùng và chấm điểm theo ma trận **100 điểm** (ngưỡng `>= 75`).
+3. Xuất **`research/content_brief.json`** theo [content_brief.schema.json](./resources/content_brief.schema.json):
+   - **`auto_pick`** (mặc định khi chạy tự động): chốt ứng viên #1 điểm cao nhất (`handoff_status: "READY_FOR_BIO_RESEARCH"`), cập nhật `used_topics.json` và chuyển thẳng sang **Phase 1**.
+   - **`propose_first`** (khi người dùng muốn duyệt trước): in bảng Top 5 ứng viên (`handoff_status: "AWAITING_USER_CHOICE"`) và chờ người dùng chọn số `1..5` rồi mới chạy **Phase 1**.
+4. **Ranh giới cứng:** `content-scout` chỉ đề xuất dàn ý & giả thuyết — **không bao giờ** thay thế cổng kiểm chứng **`bio-researcher` → `bio-fact-checker` (`VERIFIED_PASS`)**.
 
 ### Phase 1 — Nghiên cứu sinh học & Kiểm chứng chéo độc lập (BẮT BUỘC)
 Đọc toàn bộ [biology_research_protocol.md](./references/biology_research_protocol.md) trước khi gọi subagent:
@@ -124,6 +138,7 @@ Thu thập (hoặc đọc từ bản sao của [channel_config.template.json](./
 
 | Thư mục | Tệp | Chức năng |
 | :--- | :--- | :--- |
+| `references/` | [content_discovery_protocol.md](./references/content_discovery_protocol.md) | Giao thức Phase 0.5 / Wave 0 `content-scout`: tự tìm loài vật, sản phẩm, ma trận 100 điểm & chống trùng |
 | `references/` | [biology_research_protocol.md](./references/biology_research_protocol.md) | Giao thức 2 subagent `bio-researcher` & `bio-fact-checker` + cờ đỏ 6 nhóm loài |
 | `references/` | [script_formula.md](./references/script_formula.md) | Công thức 5 hồi, định mức `15s/45s/90s`, meta-prompt & 3 ví dụ đa loài |
 | `references/` | [habitat_blueprints.md](./references/habitat_blueprints.md) | Bản thiết kế 3D cho 6 nhóm môi trường sống & cấu trúc kho tài nguyên chung |
@@ -134,6 +149,7 @@ Thu thập (hoặc đọc từ bản sao của [channel_config.template.json](./
 | `scripts/` | [build_vo_and_subs.py](./scripts/build_vo_and_subs.py) | Edge-TTS / Whisper align + BGM + 4-pillar ding + `.srt`/`.ass`/`timings.json` |
 | `scripts/` | [compose_sil3d_video.py](./scripts/compose_sil3d_video.py) | Burn-in pill kem + phụ đề karaoke tiếng Việt + encode MP4 chuẩn |
 | `resources/` | [sil3d_palette.json](./resources/sil3d_palette.json) | Bảng 34 mã màu hex đo trực tiếp từ Sil 3D |
+| `resources/` | [content_brief.schema.json](./resources/content_brief.schema.json) | JSON Schema kết quả tự tìm đề tài/sản phẩm/dàn ý kịch bản (`research/content_brief.json`) |
 | `resources/` | [species_profile.schema.json](./resources/species_profile.schema.json) | JSON Schema hồ sơ sinh học & kiểm chứng |
 | `resources/` | [storyboard.schema.json](./resources/storyboard.schema.json) | JSON Schema kịch bản máy đọc cho Blender & Audio/Post |
 | `resources/` | [channel_config.template.json](./resources/channel_config.template.json) | Mẫu cấu hình kênh (watermark, giọng, font, đường dẫn kho asset) |
@@ -142,7 +158,7 @@ Thu thập (hoặc đọc từ bản sao của [channel_config.template.json](./
 
 ## Prompt gọi nhanh (copy 1 chạm)
 
-Xem thêm đủ biến thể (solo, `/swarm` 10 agent, 3 ví dụ loài, sửa bù) tại [quick_launch_prompts.md](../sil3d-swarm-studio/references/quick_launch_prompts.md).
+Xem thêm đủ biến thể (solo, `/swarm` 10–11 agent, tự tìm đề tài/sản phẩm, 3 ví dụ loài, sửa bù) tại [quick_launch_prompts.md](../sil3d-swarm-studio/references/quick_launch_prompts.md).
 
 ```text
 Dùng skill `sil3d-animal-video` làm một video giáo dục 3D NPR phong cách Sil 3D:
@@ -155,4 +171,19 @@ Dùng skill `sil3d-animal-video` làm một video giáo dục 3D NPR phong cách
 Yêu cầu bắt buộc:
 1. Chạy đủ 2 subagent độc lập `bio-researcher` -> `bio-fact-checker` và dừng chờ `VERIFIED_PASS` trước khi viết kịch bản.
 2. Lưu `species_profile.json`, `fact_check_report.md`, `script.md`, `storyboard.json`, tài nguyên 3D, `master_audio.wav`, `subtitles.srt`, `subtitles.ass`, video MP4 cuối và báo cáo QA có SHA-256.
+```
+
+### Tự tìm con vật / sản phẩm & tự nghĩ kịch bản (Phase 0.5)
+
+```text
+Dùng skill `sil3d-animal-video` ở chế độ tự tìm đề tài (`content-scout`):
+- Chế độ: [animal_auto / product_angle / series_batch]
+- Chính sách chọn: [auto_pick (chốt Top 1 và làm luôn) / propose_first (xuất Top 5 cho tôi chọn trước)]
+- Nhóm ưu tiên (tùy chọn): [tất cả 6 nhóm / thủy sinh / côn trùng / bò sát / thú nhỏ / chim / thú cưng lớn]
+- Thời lượng: Tự nhiên theo câu chuyện (~90–150s, KHÔNG ép 90s)
+- Watermark kênh: [@TenKenhCuaBan]
+
+Yêu cầu bắt buộc:
+1. Kiểm tra `assets_library/used_topics.json` chống trùng, chấm điểm thang 100 (>= 75) và lưu `research/content_brief.json` đúng `content_brief.schema.json`.
+2. Không bỏ qua cổng khoa học: sau khi chốt đề tài vẫn chạy đủ `bio-researcher` -> `bio-fact-checker` (`VERIFIED_PASS`) trước khi viết `script.md`.
 ```

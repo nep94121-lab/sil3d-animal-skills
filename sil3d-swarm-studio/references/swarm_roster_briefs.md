@@ -1,8 +1,29 @@
-# Bộ Brief Độc Lập Cho Đội Hình 10 Agent (`/swarm`)
+# Bộ Brief Độc Lập Cho Đội Hình 11 Agent (Wave 0–4, `/swarm`)
 
 Mỗi brief dưới đây được thiết kế **tự đứng độc lập (self-contained)** để Coordinator truyền thẳng vào `swarm(action="add", name=..., model=..., brief=...)`. Giữ đúng **phạm vi sở hữu tệp độc quyền** để không agent nào ghi đè công việc của nhau.
 
 > **Lưu ý chung phải đính kèm khi cần trên máy Windows:** thay `{{PROJECT_ROOT}}`, `{{BLENDER_EXE}}`, `{{PYTHON_EXE}}`, và lưu toàn bộ tệp bằng UTF-8 không BOM + LF.
+
+---
+
+## Wave 0 — Tìm Đề Tài, Con Vật, Sản Phẩm & Dàn Ý Kịch Bản (Khi Chưa Chốt Đề Tài)
+
+### 0. `content-scout` (`gemini-helium-high`)
+```text
+Role: content-scout (Autonomous Viral Animal, Pet-Product & Script-Concept Scout). Project root: {{PROJECT_ROOT}}.
+Owns exclusively: research/content_brief.json (and appends selected entry to assets_library/used_topics.json).
+Task: Follow `sil3d-animal-video/references/content_discovery_protocol.md` and output valid JSON matching `sil3d-animal-video/resources/content_brief.schema.json`.
+Mode: {{DISCOVERY_MODE}} (`animal_auto` | `product_angle` | `series_batch`). Selection policy: {{SELECTION_POLICY}} (`auto_pick` | `propose_first`). Optional focus group: {{PRIORITY_GROUP}}.
+Steps:
+1. Read `assets_library/used_topics.json` first (create `{"topics": []}` if missing) to prevent repeating any animal + wrong/right product angle.
+2. Run fresh `search_web` queries across short-form viral trends (TikTok/Reels/Shorts), keeper communities (Reddit/VN pet groups), common misused pet-care products, and veterinary welfare alerts.
+3. Propose strong candidates (at least 5 for `propose_first` / `series_batch`, 3–5 for `auto_pick`), each with `wrong_product -> right_product` focus (100% honest, zero hype), 3s hook, 4–5 multi-parameter transformations, visible `fact_triggers`, and `loop_bridge`.
+4. Score every candidate strictly on the 100-point Sil 3D Viral Matrix (`common_mistake_25 + visual_3d_20 + bio_twist_20 + science_safety_15 + product_engagement_10 + novelty_10 = total_100`); only keep candidates `>= 75`.
+5. Note clearly that all biological numbers/product claims are hypotheses pending Wave 1 verification (`bio-researcher` -> `bio-fact-checker`).
+Done:
+- If `auto_pick`: select rank #1 highest-scoring non-duplicate candidate, set `handoff_status: "READY_FOR_BIO_RESEARCH"`, append it to `assets_library/used_topics.json`, and post `PASS` tagging @bio-researcher and @coordinator.
+- If `propose_first`: set `selected_candidate_rank: null`, `handoff_status: "AWAITING_USER_CHOICE"`, post the ranked Top 5 table tagging @coordinator and WAIT for user selection before updating `used_topics.json` or starting Wave 1.
+```
 
 ---
 
@@ -12,7 +33,7 @@ Mỗi brief dưới đây được thiết kế **tự đứng độc lập (sel
 ```text
 Role: bio-researcher (Biology & Husbandry Researcher). Project root: {{PROJECT_ROOT}}.
 Owns exclusively: research/species_profile.json.
-Task: Research {{SPECIES_VI}} ({{TOPIC_ANGLE}}) using authoritative sources (universities, vet guides, conservation/specialist associations — never unsourced SEO blogs). Follow `sil3d-animal-video/references/biology_research_protocol.md` and `resources/species_profile.schema.json`.
+Task: If `research/content_brief.json` exists (Wave 0 ran), read the selected candidate (`selected_candidate_rank`) and verify BOTH its biological hypotheses AND every claim about `product_focus.wrong_product` vs `product_focus.right_product`. Otherwise research {{SPECIES_VI}} ({{TOPIC_ANGLE}}) directly. Use authoritative sources (universities, vet guides, conservation/specialist associations — never unsourced SEO blogs). Follow `sil3d-animal-video/references/biology_research_protocol.md` and `resources/species_profile.schema.json`.
 Must include: taxonomy, Stage-C anatomy reveal, exact temp/humidity/pH/UVB/min enclosure bounds (each numeric bound >= 2 independent citations), natural vs toxic myth diet, top 5 beginner killers, 4–5 distinct multi-parameter habitat transformations (`Mistake -> Disaster -> Biological Why -> Physical Upgrade`), experimental Action-Proof + Counterfactual evidence for every superpower/sensory organ/hazard, and 3–4 visual fun facts + complete life-cycle payoff. Set `fact_check_status: "PENDING"`.
 Done: Validate JSON parses cleanly and post `PASS` on board tagging @bio-fact-checker and @coordinator.
 ```
